@@ -1,6 +1,6 @@
 # 当我们比较编程语言时，我们究竟在比较什么？
 
-[English](README.md)
+[English](comparing-programming-languages.md)
 
 人们经常通过语法或孤立的性能数字来比较编程语言。但在系统工程中，更值得关注的问题是：一种语言如何帮助我们表达程序，并正确、高效地使用计算资源。
 

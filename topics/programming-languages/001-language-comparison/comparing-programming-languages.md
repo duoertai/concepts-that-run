@@ -1,6 +1,6 @@
 # What Do We Compare When We Compare Programming Languages?
 
-[简体中文](README.zh-CN.md)
+[简体中文](comparing-programming-languages.zh-CN.md)
 
 Programming languages are often compared by syntax or isolated performance
 numbers. For systems engineering, a more useful question is how a language
