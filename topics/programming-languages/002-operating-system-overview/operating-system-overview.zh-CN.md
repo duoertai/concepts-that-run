@@ -1,6 +1,6 @@
 # 操作系统为程序做了什么？
 
-[English](operating-system-overview.md) · [上一篇](../../programming-languages/001-language-comparison/comparing-programming-languages.zh-CN.md)
+[English](operating-system-overview.md) · [上一篇](../001-language-comparison/comparing-programming-languages.zh-CN.md)
 
 ## 程序如何运行
 

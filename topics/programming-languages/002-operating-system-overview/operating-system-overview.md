@@ -1,6 +1,6 @@
 # What Does the Operating System Do for Your Program?
 
-[简体中文](operating-system-overview.zh-CN.md) · [Previous topic](../../programming-languages/001-language-comparison/comparing-programming-languages.md)
+[简体中文](operating-system-overview.zh-CN.md) · [Previous topic](../001-language-comparison/comparing-programming-languages.md)
 
 ## How code runs
 
