@@ -1,6 +1,6 @@
 # Goroutines and Go’s G–M–P Scheduler
 
-[简体中文](goroutines-and-gmp.zh-CN.md) · [Go overview](../001-go-overview/go-overview.md) · [OS threads and scheduling](../../002-operating-system-overview/operating-system-overview.md)
+[简体中文](001-goroutines-and-gmp.zh-CN.md) · [Go overview](../001-go-overview/go-overview.md) · [OS threads and scheduling](../../002-operating-system-overview/operating-system-overview.md)
 
 ## What is a goroutine?
 

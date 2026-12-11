@@ -1,6 +1,6 @@
 # Goroutine 与 Go 的 G–M–P 调度器
 
-[English](goroutines-and-gmp.md) · [Go 概述](../001-go-overview/go-overview.zh-CN.md) · [操作系统线程与调度](../../002-operating-system-overview/operating-system-overview.zh-CN.md)
+[English](001-goroutines-and-gmp.md) · [Go 概述](../001-go-overview/go-overview.zh-CN.md) · [操作系统线程与调度](../../002-operating-system-overview/operating-system-overview.zh-CN.md)
 
 ## 什么是 goroutine？
 
