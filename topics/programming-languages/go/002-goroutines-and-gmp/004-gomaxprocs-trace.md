@@ -40,3 +40,5 @@ Keep the command running. If a tab doesn’t open automatically, open the localh
 A worker can have several spans during one run. Use the `G<id>` labels to track it even if it resumes on a different P. Overlap on two P lanes shows that the Go runtime recorded both workers in the running state during that interval. The OS schedules the underlying threads separately. [Go trace viewer lane definitions](https://go.dev/src/internal/trace/traceviewer/http.go)
 
 In one comparison on `darwin/arm64` with Go 1.27.5, the one-P trace showed zero overlap and the two-P trace contained a pair of worker spans that overlapped for about 25 ms.
+
+Continue with [Lab 3: The local runnable queue](005-local-runnable-queue.md).

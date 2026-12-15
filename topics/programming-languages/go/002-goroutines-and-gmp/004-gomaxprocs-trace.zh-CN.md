@@ -40,3 +40,5 @@ go tool trace procs-1.out
 同一个 worker 在一次追踪中可以有多个执行区段。即使它在另一个 P 上恢复运行，也可以用 `G<id>` 标签继续追踪。两条 P 轨道上的执行区段重叠，表示 Go 运行时在这段时间内将两个 worker 都记录为运行状态。操作系统独立调度底层线程。[Go 追踪查看器轨道说明](https://go.dev/src/internal/trace/traceviewer/http.go)
 
 在 `darwin/arm64` 上使用 Go 1.27.5 做了一次对比。单 P 的追踪中，两个 worker 的区段没有重叠。双 P 的追踪中，有一对区段重叠了约 25 毫秒。
+
+继续阅读[实验 3：本地可运行队列](005-local-runnable-queue.zh-CN.md)。
