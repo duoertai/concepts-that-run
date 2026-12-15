@@ -33,3 +33,5 @@ go tool trace "$lab_dir/local-queue.out"
 1. 在首页的 **Event timelines for running goroutines** 下，点击 **View trace by proc**。
 2. 在 **STATS** 下方找到 **PROCS** 和 `Proc 0` 轨道。点击标有 `G<id> main.queueWorker` 的色块，查看它的持续时间。按 `3` 并在时间线上向上拖动可以放大，再按 `1` 切回选择模式。
 3. 沿 `Proc 0` 轨道观察 worker 依次执行的区段。用 `.sched` 文件看队列长度，用时间线看执行区间。要单独查看创建循环，可以返回首页，打开 **User-defined regions** 并找到 `enqueue burst`。看完后在终端按 `Ctrl+C` 退出。
+
+继续阅读[实验 4：溢出到全局可运行队列](006-global-runnable-queue.zh-CN.md)。
