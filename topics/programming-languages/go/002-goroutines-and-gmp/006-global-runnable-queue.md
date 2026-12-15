@@ -43,3 +43,5 @@ If the browser does not open automatically, open the localhost URL printed in th
 1. On the landing page, under **Event timelines for running goroutines**, click **View trace by proc**.
 2. Find **PROCS → Proc 0**. Zoom with `3` and an upward drag, then press `1` and click a `G<id> main.queueWorker` bar. The workers execute on the one P, including the work drawn from the global queue.
 3. Use the `.sched` file for queue depths and the timeline for execution intervals. To find the producer’s creation loop, return to the landing page and look for `enqueue burst` under **User-defined regions**. Press `Ctrl+C` in the terminal when you’re done.
+
+Continue with [Lab 5: Work stealing between Ps](007-work-stealing.md).

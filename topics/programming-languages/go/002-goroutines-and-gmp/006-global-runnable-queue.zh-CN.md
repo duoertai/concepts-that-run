@@ -43,3 +43,5 @@ go tool trace "$lab_dir/global-queue.out"
 1. 在首页的 **Event timelines for running goroutines** 下，点击 **View trace by proc**。
 2. 找到 **PROCS → Proc 0**。按 `3` 向上拖动放大，再按 `1` 点击 `G<id> main.queueWorker` 色块。包括从全局队列取出的工作在内，所有 worker 都在唯一的 P 上执行。
 3. 用 `.sched` 文件查看队列长度，用时间线查看执行区间。要找到生产者的创建循环，可以返回首页，在 **User-defined regions** 下查找 `enqueue burst`。看完后在终端按 `Ctrl+C` 退出。
+
+继续阅读[实验 5：P 之间的工作窃取](007-work-stealing.zh-CN.md)。
