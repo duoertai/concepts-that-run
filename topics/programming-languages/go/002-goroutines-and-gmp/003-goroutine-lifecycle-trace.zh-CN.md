@@ -117,3 +117,5 @@ GODEBUG=schedtrace=1000,scheddetail=1 go run 003-goroutine-lifecycle-trace.go -t
 
 实验依赖 [`runtime/trace`](https://pkg.go.dev/runtime/trace) 和 [`go tool trace`](https://go.dev/src/cmd/trace/doc.go)。
 每次保存追踪时都应该记录 Go 版本。
+
+下一篇：[实验 2：`GOMAXPROCS` 与并行执行](004-gomaxprocs-trace.zh-CN.md)。

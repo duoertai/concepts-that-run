@@ -133,3 +133,5 @@ threads, and queues at intervals.
 This lab relies on [`runtime/trace`](https://pkg.go.dev/runtime/trace) and
 [`go tool trace`](https://go.dev/src/cmd/trace/doc.go). Record the Go version
 with every trace.
+
+Continue with [Lab 2: `GOMAXPROCS` and parallel execution](004-gomaxprocs-trace.md).
