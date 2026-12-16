@@ -1,6 +1,6 @@
 # Goroutine Lifecycle Lab with Runtime Trace
 
-[简体中文](003-goroutine-lifecycle-trace.zh-CN.md) · [GMP source reading](002-gmp-source-reading.md) · [Goroutines and G–M–P](001-goroutines-and-gmp.md)
+[简体中文](003-goroutine-lifecycle-trace.zh-CN.md) · [GMP source reading](../002-gmp-source-reading.md) · [Goroutines and G–M–P](../001-goroutines-and-gmp.md)
 
 This first lab observes one goroutine through the Go runtime's execution
 trace. It does not print guessed states such as “waiting” or “running”. The
@@ -134,4 +134,4 @@ This lab relies on [`runtime/trace`](https://pkg.go.dev/runtime/trace) and
 [`go tool trace`](https://go.dev/src/cmd/trace/doc.go). Record the Go version
 with every trace.
 
-Continue with [Lab 2: `GOMAXPROCS` and parallel execution](004-gomaxprocs-trace.md).
+Continue with [Lab 2: `GOMAXPROCS` and parallel execution](../004-gomaxprocs-trace/004-gomaxprocs-trace.md).

@@ -1,6 +1,6 @@
 # Lab 3: The Local Runnable Queue
 
-[简体中文](005-local-runnable-queue.zh-CN.md) · [Lab 2: `GOMAXPROCS` and parallel execution](004-gomaxprocs-trace.md) · [GMP source reading](002-gmp-source-reading.md)
+[简体中文](005-local-runnable-queue.zh-CN.md) · [Lab 2: `GOMAXPROCS` and parallel execution](../004-gomaxprocs-trace/004-gomaxprocs-trace.md) · [GMP source reading](../002-gmp-source-reading.md)
 
 One producer launches 64 CPU-bound goroutines with `GOMAXPROCS=1`. The burst builds a backlog on the sole P. Scheduler snapshots show how many goroutines are queued. The execution trace shows when they run. [Standalone Go file](005-local-runnable-queue.go)
 
@@ -34,4 +34,4 @@ Keep the command running. If the viewer does not open automatically, paste the l
 2. Below **STATS**, find **PROCS** and the `Proc 0` lane. Click a colored `G<id> main.queueWorker` bar to see its duration. Press `3` and drag upward on the timeline to zoom in, then press `1` to return to selection mode.
 3. Follow successive worker bars along `Proc 0`. Use the `.sched` file for queue depths and the timeline for execution intervals. To find the creation loop separately, return to the landing page, open **User-defined regions**, and look for `enqueue burst`. Press `Ctrl+C` in the terminal when you’re done.
 
-Continue with [Lab 4: Overflow into the global runnable queue](006-global-runnable-queue.md).
+Continue with [Lab 4: Overflow into the global runnable queue](../006-global-runnable-queue/006-global-runnable-queue.md).

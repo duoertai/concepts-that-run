@@ -1,6 +1,6 @@
 # Lab 4: Overflow into the Global Runnable Queue
 
-[简体中文](006-global-runnable-queue.zh-CN.md) · [Lab 3: The local runnable queue](005-local-runnable-queue.md) · [GMP source reading](002-gmp-source-reading.md)
+[简体中文](006-global-runnable-queue.zh-CN.md) · [Lab 3: The local runnable queue](../005-local-runnable-queue/005-local-runnable-queue.md) · [GMP source reading](../002-gmp-source-reading.md)
 
 Keep `GOMAXPROCS=1` and the same CPU work per goroutine as in Lab 3. Increase the burst from 64 to 768 workers so the producer can fill P0’s local queue. Observe the spill into the global queue and the subsequent refill of the local queue. [Standalone Go file](006-global-runnable-queue.go)
 
@@ -44,4 +44,4 @@ If the browser does not open automatically, open the localhost URL printed in th
 2. Find **PROCS → Proc 0**. Zoom with `3` and an upward drag, then press `1` and click a `G<id> main.queueWorker` bar. The workers execute on the one P, including the work drawn from the global queue.
 3. Use the `.sched` file for queue depths and the timeline for execution intervals. To find the producer’s creation loop, return to the landing page and look for `enqueue burst` under **User-defined regions**. Press `Ctrl+C` in the terminal when you’re done.
 
-Continue with [Lab 5: Work stealing between Ps](007-work-stealing.md).
+Continue with [Lab 5: Work stealing between Ps](../007-work-stealing/007-work-stealing.md).

@@ -1,6 +1,6 @@
 # 实验 5：P 之间的工作窃取
 
-[English](007-work-stealing.md) · [实验 4：溢出到全局队列](006-global-runnable-queue.zh-CN.md) · [实验 3：本地可运行队列](005-local-runnable-queue.zh-CN.md) · [GMP 源码阅读](002-gmp-source-reading.zh-CN.md)
+[English](007-work-stealing.md) · [实验 4：溢出到全局队列](../006-global-runnable-queue/006-global-runnable-queue.zh-CN.md) · [实验 3：本地可运行队列](../005-local-runnable-queue/005-local-runnable-queue.zh-CN.md) · [GMP 源码阅读](../002-gmp-source-reading.zh-CN.md)
 
 沿用实验 3 的 64 个 worker。先只使用一个 P，让所有 worker 都在 P0 上创建，且这批工作能放进它的本地队列。创建循环结束后，调用 `runtime.GOMAXPROCS(2)`，让一个初始队列为空的 P 加入。观察有没有在 P0 上创建并在 P1 上**首次执行**的 worker。[独立 Go 文件](007-work-stealing.go)
 
@@ -50,3 +50,5 @@ P=1  GoID=39  Runnable->Running
 ## 对照 `runqsteal`
 
 Go 运行时先把每个 worker 放到创建它的 P 上。加入 P1 时，P0 的现有队列会保留。空闲的 P 寻找工作时，`stealWork` 可以调用 `runqsteal`，从另一个 P 的队列中取走约一半的 goroutine，运行其中一个，把其余放入自己的本地队列。创建事件、首次运行事件、小批量工作和队列采样共同为这条路径提供了间接证据。如果要直接记录每次窃取，需要在运行时内部增加观测点。[Worker 创建](https://go.dev/src/runtime/proc.go#L5334) · [P 数量调整](https://go.dev/src/runtime/proc.go#L6081) · [工作窃取实现](https://go.dev/src/runtime/proc.go#L7781)
+
+继续阅读[实验 6：阻塞系统调用与 P 的移交](../008-blocking-syscall-handoff/008-blocking-syscall-handoff.zh-CN.md)。

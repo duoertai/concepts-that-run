@@ -1,6 +1,6 @@
 # 实验 3：本地可运行队列
 
-[English](005-local-runnable-queue.md) · [实验 2：`GOMAXPROCS` 与并行执行](004-gomaxprocs-trace.zh-CN.md) · [GMP 源码阅读](002-gmp-source-reading.zh-CN.md)
+[English](005-local-runnable-queue.md) · [实验 2：`GOMAXPROCS` 与并行执行](../004-gomaxprocs-trace/004-gomaxprocs-trace.zh-CN.md) · [GMP 源码阅读](../002-gmp-source-reading.zh-CN.md)
 
 在 `GOMAXPROCS=1` 的情况下，由一个生产者批量启动 64 个 CPU 密集型 goroutine，让待执行的工作积压在唯一的 P 上。调度器快照显示有多少 goroutine 在排队，执行追踪显示它们何时运行。[独立 Go 文件](005-local-runnable-queue.go)
 
@@ -34,4 +34,4 @@ go tool trace "$lab_dir/local-queue.out"
 2. 在 **STATS** 下方找到 **PROCS** 和 `Proc 0` 轨道。点击标有 `G<id> main.queueWorker` 的色块，查看它的持续时间。按 `3` 并在时间线上向上拖动可以放大，再按 `1` 切回选择模式。
 3. 沿 `Proc 0` 轨道观察 worker 依次执行的区段。用 `.sched` 文件看队列长度，用时间线看执行区间。要单独查看创建循环，可以返回首页，打开 **User-defined regions** 并找到 `enqueue burst`。看完后在终端按 `Ctrl+C` 退出。
 
-继续阅读[实验 4：溢出到全局可运行队列](006-global-runnable-queue.zh-CN.md)。
+继续阅读[实验 4：溢出到全局可运行队列](../006-global-runnable-queue/006-global-runnable-queue.zh-CN.md)。

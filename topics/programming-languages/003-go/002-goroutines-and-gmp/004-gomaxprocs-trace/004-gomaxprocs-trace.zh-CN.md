@@ -1,6 +1,6 @@
 # 实验 2：`GOMAXPROCS` 与并行执行
 
-[English](004-gomaxprocs-trace.md) · [实验 1：Goroutine 生命周期](003-goroutine-lifecycle-trace.zh-CN.md) · [GMP 源码阅读](002-gmp-source-reading.zh-CN.md)
+[English](004-gomaxprocs-trace.md) · [实验 1：Goroutine 生命周期](../003-goroutine-lifecycle-trace/003-goroutine-lifecycle-trace.zh-CN.md) · [GMP 源码阅读](../002-gmp-source-reading.zh-CN.md)
 
 分别用一个 P 和两个 P 运行同样的两个 CPU 密集型 goroutine。每个 worker 等待同一个启动信号，执行固定次数的循环，然后返回校验值。`-procs` 设置 `GOMAXPROCS`，决定有多少个 P 可用于执行 Go 代码。两次运行的工作量相同。[Go 运行时文档](https://pkg.go.dev/runtime#GOMAXPROCS)
 
@@ -41,4 +41,4 @@ go tool trace procs-1.out
 
 在 `darwin/arm64` 上使用 Go 1.27.5 做了一次对比。单 P 的追踪中，两个 worker 的区段没有重叠。双 P 的追踪中，有一对区段重叠了约 25 毫秒。
 
-继续阅读[实验 3：本地可运行队列](005-local-runnable-queue.zh-CN.md)。
+继续阅读[实验 3：本地可运行队列](../005-local-runnable-queue/005-local-runnable-queue.zh-CN.md)。

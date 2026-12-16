@@ -1,6 +1,6 @@
 # Lab 2: `GOMAXPROCS` and Parallel Execution
 
-[简体中文](004-gomaxprocs-trace.zh-CN.md) · [Lab 1: Goroutine lifecycle](003-goroutine-lifecycle-trace.md) · [GMP source reading](002-gmp-source-reading.md)
+[简体中文](004-gomaxprocs-trace.zh-CN.md) · [Lab 1: Goroutine lifecycle](../003-goroutine-lifecycle-trace/003-goroutine-lifecycle-trace.md) · [GMP source reading](../002-gmp-source-reading.md)
 
 Run the same two CPU-bound goroutines with one P and with two Ps. Each worker waits for a shared start signal, runs the same fixed number of iterations, and returns a checksum. `-procs` sets `GOMAXPROCS`, the number of Ps available to run Go code. The workload stays the same across both runs. [Go runtime documentation](https://pkg.go.dev/runtime#GOMAXPROCS)
 
@@ -41,4 +41,4 @@ A worker can have several spans during one run. Use the `G<id>` labels to track 
 
 In one comparison on `darwin/arm64` with Go 1.27.5, the one-P trace showed zero overlap and the two-P trace contained a pair of worker spans that overlapped for about 25 ms.
 
-Continue with [Lab 3: The local runnable queue](005-local-runnable-queue.md).
+Continue with [Lab 3: The local runnable queue](../005-local-runnable-queue/005-local-runnable-queue.md).

@@ -1,6 +1,6 @@
 # 使用运行时追踪观察 Goroutine 生命周期
 
-[English](003-goroutine-lifecycle-trace.md) · [GMP 源码阅读](002-gmp-source-reading.zh-CN.md) · [Goroutine 与 G–M–P](001-goroutines-and-gmp.zh-CN.md)
+[English](003-goroutine-lifecycle-trace.md) · [GMP 源码阅读](../002-gmp-source-reading.zh-CN.md) · [Goroutine 与 G–M–P](../001-goroutines-and-gmp.zh-CN.md)
 
 这个第一个实验使用 Go 运行时执行追踪观察一个 goroutine 的生命周期。
 程序不会打印自己猜测的“等待中”或“运行中”状态，而是记录追踪、解码运行时的
@@ -118,4 +118,4 @@ GODEBUG=schedtrace=1000,scheddetail=1 go run 003-goroutine-lifecycle-trace.go -t
 实验依赖 [`runtime/trace`](https://pkg.go.dev/runtime/trace) 和 [`go tool trace`](https://go.dev/src/cmd/trace/doc.go)。
 每次保存追踪时都应该记录 Go 版本。
 
-下一篇：[实验 2：`GOMAXPROCS` 与并行执行](004-gomaxprocs-trace.zh-CN.md)。
+下一篇：[实验 2：`GOMAXPROCS` 与并行执行](../004-gomaxprocs-trace/004-gomaxprocs-trace.zh-CN.md)。

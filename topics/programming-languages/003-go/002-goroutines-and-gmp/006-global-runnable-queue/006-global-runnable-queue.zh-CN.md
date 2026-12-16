@@ -1,6 +1,6 @@
 # 实验 4：溢出到全局可运行队列
 
-[English](006-global-runnable-queue.md) · [实验 3：本地可运行队列](005-local-runnable-queue.zh-CN.md) · [GMP 源码阅读](002-gmp-source-reading.zh-CN.md)
+[English](006-global-runnable-queue.md) · [实验 3：本地可运行队列](../005-local-runnable-queue/005-local-runnable-queue.zh-CN.md) · [GMP 源码阅读](../002-gmp-source-reading.zh-CN.md)
 
 保留实验 3 的 `GOMAXPROCS=1` 和每个 goroutine 的 CPU 工作量，将一批启动的 worker 从 64 个增加到 768 个，让生产者有机会填满 P0 的本地队列。观察工作如何溢出到全局队列，再从全局队列补充到本地队列。[独立 Go 文件](006-global-runnable-queue.go)
 
@@ -44,4 +44,4 @@ go tool trace "$lab_dir/global-queue.out"
 2. 找到 **PROCS → Proc 0**。按 `3` 向上拖动放大，再按 `1` 点击 `G<id> main.queueWorker` 色块。包括从全局队列取出的工作在内，所有 worker 都在唯一的 P 上执行。
 3. 用 `.sched` 文件查看队列长度，用时间线查看执行区间。要找到生产者的创建循环，可以返回首页，在 **User-defined regions** 下查找 `enqueue burst`。看完后在终端按 `Ctrl+C` 退出。
 
-继续阅读[实验 5：P 之间的工作窃取](007-work-stealing.zh-CN.md)。
+继续阅读[实验 5：P 之间的工作窃取](../007-work-stealing/007-work-stealing.zh-CN.md)。
