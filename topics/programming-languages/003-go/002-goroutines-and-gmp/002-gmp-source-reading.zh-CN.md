@@ -182,8 +182,10 @@ G.status = Gsyscall
 
 ## 在基础路径之后阅读抢占
 
-掌握生命周期后，再阅读 [`runtime/preempt.go`](https://go.dev/src/runtime/preempt.go)。
-它区分阻塞安全点、同步安全点和异步安全点。这可以避免一种常见但不准确的说法，也就是 Go 只是每隔固定时间片中断 goroutine。
+抢占让调度器暂停正在运行的 goroutine，把它占用的 P 交给其他可运行的 goroutine。被暂停的 goroutine 之后可以继续执行。
+**安全点**是运行时可以暂停 goroutine，并找到垃圾回收所需的存活指针的位置。[Go 抢占源码](https://go.dev/src/runtime/preempt.go#L5)
+
+**同步抢占**发生在 goroutine 执行到会检查抢占请求的位置时，例如进入某些函数时的栈检查。**异步抢占**可以由运行时向正在执行该 goroutine 的 M 发送信号触发。如果被中断的指令位于异步安全点，信号处理程序会把执行转到 `asyncPreempt`，保存寄存器并进入调度器。没有函数调用的 CPU 密集型循环也可以在执行途中被抢占。[安全点与信号处理](https://go.dev/src/runtime/preempt.go#L27) · [实验 7：异步抢占](009-asynchronous-preemption/009-asynchronous-preemption.zh-CN.md)
 
 调度器还要同时协调定时器、网络轮询器、追踪、垃圾回收 worker 和死锁检测。
 这也是 `findRunnable` 远比简单的本地队列循环更复杂的原因。

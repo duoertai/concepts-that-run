@@ -45,3 +45,5 @@ M=8495767168  P=0  GoID=9  Syscall->Runnable
 ```
 
 中间的事件发生时，等待者仍在系统调用内。它与进入系统调用的事件同样使用 `P=0`，但 `M` 不同。在通道追踪中，对应的进入等待事件是 `Running->Waiting`，原因为 `chan receive`。G 挂起后，它原来的 M 可以执行其他 Go 工作。阻塞读取会占住 M，运行时可以通过 `retake` 收回 P0，再通过 `handoffp` 将它交给另一个 M。[通道挂起路径](https://go.dev/src/runtime/proc.go#L4265) · [系统调用期间收回 P 的路径](https://go.dev/src/runtime/proc.go#L6681)
+
+继续阅读[实验 7：异步抢占](../009-asynchronous-preemption/009-asynchronous-preemption.zh-CN.md)。

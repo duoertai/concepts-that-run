@@ -45,3 +45,5 @@ M=8495767168  P=0  GoID=9  Syscall->Runnable
 ```
 
 The middle event occurred while the waiter was still in the syscall. Its `P=0` matches the entry event, and its `M` differs. In the channel trace, the corresponding entry is `Running->Waiting` with reason `chan receive`. Parking the G frees its M to run other Go work. A blocked read occupies its M, and the runtime can retake P0 and hand it to another M through `retake` and `handoffp`. [Channel park path](https://go.dev/src/runtime/proc.go#L4265) · [Syscall retake path](https://go.dev/src/runtime/proc.go#L6681)
+
+Continue with [Lab 7: Asynchronous preemption](../009-asynchronous-preemption/009-asynchronous-preemption.md).

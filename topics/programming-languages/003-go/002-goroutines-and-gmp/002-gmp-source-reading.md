@@ -211,10 +211,18 @@ M can remain in the syscall while the P is made available to other work.
 
 ## Read preemption after the basic path
 
-Only after the lifecycle is clear should you read [`runtime/preempt.go`](https://go.dev/src/runtime/preempt.go).
-It distinguishes blocked, synchronous, and asynchronous safe points. This
-avoids the common but misleading explanation that Go simply interrupts every
-goroutine after a fixed time slice.
+Preemption lets the scheduler pause a running goroutine so another runnable
+goroutine can use its P. The paused goroutine can resume later. A **safe point**
+is a place where the runtime can pause the goroutine and find the live pointers
+it needs for garbage collection. [Go preemption source](https://go.dev/src/runtime/preempt.go#L5)
+
+With **synchronous preemption**, the goroutine reaches a point where its code
+checks for a pending preemption request, such as the stack check on entry to
+some functions. With **asynchronous preemption**, the runtime can signal the M
+currently running the goroutine. If the interrupted instruction is an
+asynchronous safe point, the signal handler redirects execution through
+`asyncPreempt`, which saves registers and enters the scheduler. This can happen
+inside a CPU-bound loop with no function calls. [Safe points and signal handling](https://go.dev/src/runtime/preempt.go#L27) · [Lab 7: Asynchronous preemption](009-asynchronous-preemption/009-asynchronous-preemption.md)
 
 The scheduler also coordinates timers, the network poller, tracing, garbage
 collection workers, and deadlock detection. Those concerns explain why
